@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-###  [Blog 1 - EC2 AMI TAG SHARING: SHARING EC2 AMI TAGS ACROSS AWS ACCOUNTS](3.1-Blog1/)
+###  [Blog 1 - EC2 AMI TAG SHARING: SHARING EC2 AMI TAGS ACROSS AWS ACCOUNTS](blog1/)
 This blog introduces the EC2 AMI Tag Sharing feature, allowing AMI owners to share tags prefixed with `ec2:SharedTag/` natively alongside the AMI to other AWS accounts. This feature significantly streamlines the Golden AMI distribution pipeline, mitigates tag drift, and eliminates the complexity of maintaining intermediate EventBridge, SNS, and Lambda synchronization infrastructure.
 
 ###  [Blog 2 - AUTOMATING EC2 LICENSE MIGRATION FROM AWS MARKETPLACE TO BYOL](blog2/)

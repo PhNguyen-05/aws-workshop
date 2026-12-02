@@ -90,7 +90,7 @@ In enterprise multi-account architectures, organizations often establish a centr
 
 - **Environment:**
   - **Region:** `us-east-1` (US East - N. Virginia).
-  - **Base Instance:** `blog1-ami-tag-lab`, instance type `t3.micro` / `t2.micro` (Free Tier), running Amazon Linux 2023 (`al2023-ami-kernel-default-x86_64`).
+  - **Base Instance:** `blog1-ami-tag-lab`, instance type `t3.micro` (Free Tier), running Amazon Linux 2023 (`al2023-ami-kernel-default-x86_64`).
   - **Tool:** AWS Management Console (EC2 interface).
 - **Execution Steps:**
   1. Launched a baseline EC2 instance running Amazon Linux 2023.

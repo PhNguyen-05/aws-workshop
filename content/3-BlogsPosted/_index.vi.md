@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-###  [Blog 1 - EC2 AMI TAG SHARING: CHIA SẺ TAG CỦA AMI GIỮA CÁC TÀI KHOẢN AWS](3.1-Blog1/)
+###  [Blog 1 - EC2 AMI TAG SHARING: CHIA SẺ TAG CỦA AMI GIỮA CÁC TÀI KHOẢN AWS](blog1/)
 Blog này giới thiệu tính năng EC2 AMI Tag Sharing, cho phép chủ sở hữu AMI chia sẻ các tag mang tiền tố `ec2:SharedTag/` cùng với AMI sang các tài khoản AWS khác một cách hoàn toàn tự động (native). Tính năng này giúp tối ưu hóa mạnh mẽ quy trình phân phối Golden AMI, giảm thiểu rủi ro lệch tag (tag drift) và loại bỏ sự phức tạp khi phải duy trì hệ thống EventBridge, SNS và Lambda đồng bộ trung gian.
 
 ###  [Blog 2 - CHUYỂN ĐỔI EC2 TỪ AMI MARKETPLACE SANG BYOL BẰNG CÔNG CỤ TỰ ĐỘNG HÓA](blog2/)
