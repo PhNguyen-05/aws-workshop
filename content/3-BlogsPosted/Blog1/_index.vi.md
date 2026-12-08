@@ -33,7 +33,7 @@ Khi chia sẻ một AMI sang tài khoản AWS khác, **tag không đi theo AMI**
 
 ## 3. EC2 Tag Sharing là gì?
 
-Đây là tính năng cho phép chủ sở hữu AMI **chia sẻ tag cùng với AMI** cho mọi tài khoản có quyền truy cập image (chia sẻ riêng cho tài khoản cụ thể, cho cả tổ chức AWS Organizations, hoặc công khai).
+EC2 Tag Sharing không tự cấp quyền truy cập AMI. Chủ sở hữu vẫn phải cấu hình quyền chia sẻ AMI bằng cơ chế phù hợp. Tính năng chỉ giúp các tag mang tiền tố `ec2:SharedTag/` hiển thị cho những tài khoản đã có quyền truy cập AMI.
 
 **Cách dùng rất đơn giản:** đặt tiền tố `ec2:SharedTag/` vào đầu key của tag.
 
@@ -59,7 +59,7 @@ Nhiều tổ chức doanh nghiệp xây dựng mô hình tài khoản tập trun
 
 | Tiêu chí | Trước đây | Với EC2 AMI Tag Sharing |
 |---|---|---|
-| **Cơ chế đồng bộ** | EventBridge bắt sự kiện, SNS gửi thông báo, Lambda ở từng tài khoản đích gọi `CreateTags` | Chủ sở hữu chỉ cần gắn tag có tiền tố `ec2:SharedTag/` một lần duy nhất |
+| **Cơ chế đồng bộ** | SNS gửi thông báo, Lambda ở từng tài khoản đích gọi `CreateTags` | Chủ sở hữu chỉ cần gắn tag có tiền tố `ec2:SharedTag/` một lần duy nhất |
 | **Khi cập nhật trạng thái** (ví dụ đánh dấu deprecated) | Phải kích hoạt lại toàn bộ pipeline đồng bộ qua Lambda | Trạng thái mới tự động phản ánh tức thì ở mọi tài khoản nhận |
 | **Độ tin cậy & Rủi ro** | Dễ bị throttling API, lỗi Lambda, tag drift | Đồng bộ ở tầng nền tảng AWS (native), loại bỏ hoàn toàn mã nguồn trung gian |
 
@@ -70,7 +70,7 @@ Nhiều tổ chức doanh nghiệp xây dựng mô hình tài khoản tập trun
 1. **Khởi tạo Golden AMI:** Tài khoản A (chủ sở hữu) tạo Golden AMI từ EC2 instance đã được cấu hình và kiểm định tiêu chuẩn.
 2. **Chia sẻ Image:** Tài khoản A chia sẻ quyền truy cập Golden AMI sang các tài khoản workload (Tài khoản B và C).
 3. **Hiển thị Tag tại tài khoản nhận:** Khi kiểm tra AMI tại Tài khoản B và C, chỉ các Shared Tag mang tiền tố `ec2:SharedTag/status=approved` và `ec2:SharedTag/os-version=al2023` xuất hiện (chế độ chỉ đọc); Tag riêng `team=blog1-lab` được bảo mật hoàn toàn tại Tài khoản A.
-4. **Kiểm tra chính sách ABAC:** Nhóm phát triển tại Tài khoản B và C yêu cầu khởi chạy EC2, hệ thống kích hoạt kiểm tra IAM Policy với điều kiện ràng buộc `status = approved`.
+4. **Kiểm tra chính sách ABAC:** Tại tài khoản nhận, IAM Policy cần được cấu hình để đánh giá đúng tag key được chia sẻ từ AMI, bao gồm tiền tố `ec2:SharedTag/`. Không thể mặc định rằng điều kiện kiểm tra tag status thông thường sẽ tự động khớp với `ec2:SharedTag/status`. Việc kiểm tra và thử nghiệm chính sách IAM cần được thực hiện trước khi áp dụng vào môi trường thực tế.
 5. **Khởi chạy máy ảo thành công:** Do Shared Tag thỏa mãn điều kiện chính sách, máy ảo EC2 được phép khởi chạy an toàn vào môi trường workload.
 6. **Cập nhật vòng đời AMI:** Khi chủ sở hữu AMI cập nhật giá trị tag (ví dụ: đổi `approved` thành `deprecated` khi hết hạn hoặc phát hiện lỗ hổng).
 7. **Đồng bộ tự động (Native Propagation):** Giá trị tag mới tự động được cập nhật tức thì sang Tài khoản B và C theo đường nét đứt mà không cần bất kỳ sự can thiệp nào từ Lambda hay SNS trung gian.
@@ -125,7 +125,7 @@ Nhiều tổ chức doanh nghiệp xây dựng mô hình tài khoản tập trun
 ## 7. Nhận xét của mình
 
 - **Tối ưu hóa kiến trúc và vận hành (Operational Excellence & FinOps):**  
-  Trước đây, việc đồng bộ tag giữa các tài khoản AWS trong mô hình Golden AMI pipeline đòi hỏi phải duy trì cơ chế Event-driven phức tạp (Amazon EventBridge, Amazon SNS và AWS Lambda chạy cross-account). Mô hình cũ không chỉ tiêu tốn chi phí vận hành, tiềm ẩn nguy cơ Lambda bị throttling khi scale lớn, mà còn dễ gây ra hiện tượng *tag drift* (lệch trạng thái tag giữa các tài khoản nếu Lambda thực thi thất bại). Việc AWS hỗ trợ native tiền tố `ec2:SharedTag/` đã giải quyết triệt để bài toán này với độ trễ phản ánh gần như tức thì và loại bỏ hoàn toàn nhu cầu duy trì mã nguồn hạ tầng trung gian.
+  Trước đây, việc đồng bộ tag giữa các tài khoản AWS trong mô hình Golden AMI pipeline đòi hỏi phải duy trì cơ chế Event-driven phức tạp (Amazon EventBridge, Amazon SNS và AWS Lambda chạy cross-account). Mô hình cũ làm tăng chi phí vận hành do phải duy trì hạ tầng trung gian, đồng thời có nguy cơ API throttling, Lambda invocation thất bại và tag drift khi số lượng AMI, Region và tài khoản tăng lên. Việc AWS hỗ trợ native tiền tố `ec2:SharedTag/` đã giải quyết triệt để bài toán này với độ trễ phản ánh gần như tức thì và loại bỏ hoàn toàn nhu cầu duy trì mã nguồn hạ tầng trung gian.
 - **Góc nhìn bảo mật và phân quyền theo thuộc tính (ABAC):**  
   Việc các tài khoản nhận chỉ có quyền đọc (read-only) đối với shared tag là một điểm cộng lớn giúp bảo vệ tính toàn vẹn của trạng thái phê duyệt AMI. Tuy nhiên, điều này tạo ra một ranh giới tin cậy (trust boundary) chặt chẽ phụ thuộc vào tài khoản chủ sở hữu (central account). Nếu tài khoản chủ sở hữu bị chiếm quyền điều khiển hoặc thao tác nhầm đổi `deprecated` thành `approved`, các tài khoản con áp dụng IAM Policy dựa trên tag này sẽ vô tình khởi chạy các workload không an toàn. Do đó, tổ chức vẫn cần kết hợp chặt chẽ với cơ chế **Allowed AMIs** hoặc AWS Organizations SCPs để kiểm soát đa tầng.
 - **Ứng dụng thực tế trong dự án doanh nghiệp:**  
