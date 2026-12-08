@@ -157,4 +157,3 @@ AWS Support is divided into 4 plans, ordered from low to high: **Basic → Busin
 * Learned the 4 AWS Support plans (Basic, Business Support+, Enterprise Support, Unified Operations), with the features and response times of each.
 
 * Understood the process of managing support requests in AWS Support Center, the importance of choosing the right severity, and the security considerations when creating a support case.
-* ...

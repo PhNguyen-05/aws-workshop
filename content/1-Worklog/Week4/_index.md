@@ -186,4 +186,3 @@ In this order:
 * Distinguished the two ways of granting an application access to AWS services and understood why an IAM Role attached to EC2 is preferred over long-term access keys.
 
 * Learned the EC2 resource clean-up order (instance → AMI → snapshot → security group → key pair → VPC → IAM) and how to clean up the IAM Role workshop resources (S3 bucket, EC2, IAM user, IAM role).
-* ...

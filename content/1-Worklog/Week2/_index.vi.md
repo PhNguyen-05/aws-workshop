@@ -156,6 +156,3 @@ AWS Support chia thành 4 gói, sắp xếp từ thấp đến cao: **Basic → 
 * Nắm được 4 gói hỗ trợ của AWS Support (Basic, Business Support+, Enterprise Support, Unified Operations), tính năng và thời gian phản hồi của từng gói.
 
 * Hiểu quy trình quản lý support request trong AWS Support Center, tầm quan trọng của việc chọn đúng severity và các lưu ý bảo mật khi tạo support case.
-* ...
-
-

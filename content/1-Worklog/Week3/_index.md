@@ -187,4 +187,3 @@ pre: " <b> 1.3. </b> "
 * Learned the VPC resource clean-up order (EC2 → NAT Gateway → Elastic IP → VPC endpoint → VPN → VPC) and the costs that accumulate easily, such as NAT Gateways, Elastic IPs, public IPv4 addresses, and VPN connections.
 
 * Became aware of Infrastructure as Code templates (CloudFormation, CDK, Terraform) for automated VPC deployment.
-* ...

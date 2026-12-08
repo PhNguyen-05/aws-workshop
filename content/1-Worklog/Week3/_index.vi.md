@@ -188,23 +188,3 @@ pre: " <b> 1.3. </b> "
 * Biết thứ tự dọn dẹp tài nguyên VPC (EC2 → NAT Gateway → Elastic IP → VPC endpoint → VPN → VPC) và các khoản chi phí dễ phát sinh như NAT Gateway, Elastic IP, public IPv4, VPN connection.
 
 * Biết đến các mẫu Infrastructure as Code (CloudFormation, CDK, Terraform) để triển khai VPC tự động.
-* ...
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Kết quả đạt được tuần 3:

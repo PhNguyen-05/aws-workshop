@@ -99,4 +99,3 @@ pre: " <b> 1.1. </b> "
   * Amazon RDS: created an Aurora (PostgreSQL Compatible) database with Easy create, then deleted the instance and cluster.
 
 * Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...

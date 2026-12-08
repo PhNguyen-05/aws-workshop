@@ -186,4 +186,3 @@ Thực hiện theo thứ tự:
 * Phân biệt hai cách cấp quyền cho ứng dụng truy cập dịch vụ AWS, hiểu vì sao nên dùng IAM Role gắn vào EC2 thay cho access key dài hạn.
 
 * Biết thứ tự dọn dẹp tài nguyên EC2 (instance → AMI → snapshot → security group → key pair → VPC → IAM) và dọn dẹp tài nguyên của workshop IAM Role (S3 bucket, EC2, IAM user, IAM role).
-* ...
