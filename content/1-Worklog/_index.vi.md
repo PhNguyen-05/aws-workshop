@@ -28,4 +28,4 @@ pre: " <b> 1. </b> "
 
 [Tuần 11](Week11/): Kiến trúc hướng sự kiện với Amazon SNS & SQS (Fan-Out, Message Filtering, DLQ) và xử lý đơn hàng Serverless với AWS SAM
 
-Tuần 12: *(Đang cập nhật)*
+[Tuần 12](Week12/): Củng cố tự động hóa Serverless (EC2/Lambda/EventBridge, S3/DynamoDB) và tìm hiểu Amazon SES (Identities, DKIM, Sandbox, Configuration Sets, VDM)

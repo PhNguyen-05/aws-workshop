@@ -28,4 +28,4 @@ pre: " <b> 1. </b> "
 
 [Week 11](Week11/): Event-Driven Architecture with Amazon SNS & SQS (Fan-Out, Message Filtering, DLQ) and Serverless Order Processing with AWS SAM
 
-Week 12: *(Pending update)*
+[Week 12](Week12/): Consolidating Serverless automation (EC2/Lambda/EventBridge, S3/DynamoDB) and studying Amazon SES (Identities, DKIM, Sandbox, Configuration Sets, VDM)
