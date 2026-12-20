@@ -6,105 +6,135 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+# WORKSHOP PROPOSAL
 
-### 1. Executive Summary
+## AWS INTEGRATION FOR ORDERING, STOCK RESERVATION, AND NOTIFICATION WORKFLOWS – AURA LIPS STORE
 
+> Updated to reflect the deployed workshop | AWS Region: `ap-southeast-1` (Singapore) | Workshop Account: `179236281187`
 
-### 2. Problem Statement
-### What’s the Problem?
+### Summary
 
+This workshop integrates AWS services into Aura Lips Store to manage inventory and reservations, process order events asynchronously, send status emails, and release stock when reservations expire. The existing website continues to use React/Vite, Node.js/Express, and MongoDB Atlas; inventory and reservation handling are powered by Amazon DynamoDB. The Express backend runs independently of AWS and is not deployed via ECS/ECR within the current workshop scope.
 
-### The Solution
+The core AWS components have been provisioned with operational evidence, including DynamoDB, SQS with a DLQ, Lambda, SES, EventBridge Scheduler, a CloudWatch Alarm, and an SNS email subscription. The workshop has evidence of a received order email, an expiry schedule created and verified, the DLQ alarm transitioning to `In alarm` when a message entered the DLQ, and a `Confirmed` SNS subscription. Concurrency test cases and all business scenarios from the original proposal must be recorded separately before declaring full criteria completion.
 
+---
 
-### Benefits and Return on Investment
+### 1. Objectives and Scope
 
+The objective is to demonstrate how to add event-driven serverless processing to an existing website without rewriting the entire application. The workshop focuses on three flows: safe inventory and reservation management; processing order events outside the main API request; and sending notifications with error observability.
 
-### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+#### In Scope
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+* React/Vite and Express continue serving the frontend and APIs; MongoDB Atlas continues storing user, product, and order records.
+* DynamoDB stores inventory quantities and reservations; conditional writes/transactions protect inventory updates.
+* SQS receives order events and reservation expiry events; Lambda processes them, updates DynamoDB, and sends emails via SES.
+* EventBridge Scheduler creates one-time schedules for reservation expiry; backend reconciliation serves as the fallback mechanism.
+* SQS DLQ, CloudWatch Logs/Alarms, and SNS email subscriptions provide error observability and alerting.
+* Cost estimation via the AWS Pricing Calculator. Values are based on assumed workloads, not actual billing charges.
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+#### Out of Scope for the Current Workshop Version
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+* Deploying the backend via ECS/ECR or a container registry; the backend does not run on ECS in the current design.
+* CI/CD pipeline. The implementer has scheduled the pipeline for later.
+* Final workshop report; this deliverable is also deferred for later.
+* Exactly-once email delivery guarantee: SES and DynamoDB do not participate in the same transaction, so duplicate emails remain possible if sending succeeds but recording the `SENT` state fails.
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+---
 
-### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+### 2. Workshop Architecture
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+| Component | Role in Workshop |
+| :--- | :--- |
+| **React + Vite** | Customer and admin UI; sends requests to the backend. |
+| **Node.js + Express** | Authentication and API business logic; writes orders to MongoDB, calls DynamoDB, publishes SQS events, and creates/deletes expiry schedules. |
+| **MongoDB Atlas** | Stores existing accounts, products, and order records. |
+| **Amazon DynamoDB** | Source of truth for inventory/reservations; stores email processing state keyed by event ID. |
+| **Amazon SQS + DLQ** | Main event queue; messages failing beyond the retry threshold route to the DLQ. |
+| **AWS Lambda** | Reads from SQS; handles order and `reservation.expire` events; updates DynamoDB and invokes SES. |
+| **EventBridge Scheduler** | Creates one-time schedules that send `reservation.expire` events to the main SQS queue upon expiry. |
+| **Amazon SES** | Sends order status emails to customers. |
+| **CloudWatch + SNS** | Stores Lambda logs; triggers alarm on visible DLQ message count; SNS delivers alerts to confirmed email endpoints. |
 
-### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+* **Order creation/update flow:** `Browser → Express → MongoDB/DynamoDB → SQS → Lambda → DynamoDB and SES`.
+* **Expiry flow:** `Express creates EventBridge one-time schedule → Main SQS → Lambda → DynamoDB releases reservation and stock`. When schedules do not run, backend reconciliation acts as the fallback.
 
-### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+---
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+### 3. Business Logic and Technical Constraints
 
-Total: $0.7/month, $8.40/12 months
+#### 3.1. Reservations and Inventory
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+The backend checks available quantities and uses DynamoDB conditional operations/transactions to create a reservation, decrement `availableStock`, and increment `reservedStock`. On confirmation, cancellation, dispatch, or expiry, the reservation state drives inventory updates. The expiry Lambda only releases reservations that remain `HELD` and have passed `expiresAt`; a transaction updates both the reservation and inventory items to prevent duplicate releases.
 
-### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
+#### 3.2. Reservation Windows
 
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+Under the current logic, MoMo orders have a 15-minute payment window; COD orders have a 24-hour confirmation window. Upon order creation, the backend attempts to create a schedule named after the order ID. When the event arrives in SQS, Lambda re-verifies the status and expiry timestamp in DynamoDB before releasing stock. Scheduler is the primary trigger; reconciliation remains as a backup.
 
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+#### 3.3. Events, Emails, and Retries
 
-### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+Lambda processes `order.created`/`order.updated` and `reservation.expire`. For emails, Lambda records `PROCESSING`/`SENT` state in DynamoDB and invokes SES. Event source mapping and the DLQ handle retries. Event keys prevent reprocessing events already marked `SENT`; however, exactly-once semantics between SES and DynamoDB are not guaranteed.
+
+---
+
+### 4. Reference Resources and Configuration
+
+| Resource | Observed Workshop Name / Value |
+| :--- | :--- |
+| **Region** | `ap-southeast-1` (Singapore) |
+| **DynamoDB inventory** | `aura-lips-inventory-InventoryTable-HVDK0LTNX4AL` |
+| **Main SQS / DLQ** | `aura-lips-order-events` / `aura-lips-order-events-dlq` |
+| **Lambda** | `aura-lips-order-events-handler` |
+| **CloudWatch log group** | `/aws/lambda/aura-lips-order-events-handler` |
+| **CloudWatch alarm** | `AuraLips-DLQ-Has-Messages`; `ApproximateNumberOfMessagesVisible >= 1` |
+| **SNS topic/subscription** | `AuraLips-DLQ-Alerts`; email subscription Confirmed |
+| **EventBridge Scheduler** | Schedule group `default`; one-time schedule `aura-order-expire-<orderId>`; action after completion `Delete` |
+
+Table names, ARNs, queue URLs, sender emails, and role ARNs may differ when deployed in another account; use actual outputs/values from the target account and never copy credentials into documentation or Git.
+
+---
+
+### 5. IAM and Security
+
+* The backend identity only requires DynamoDB/SQS permissions for the specific resources; Scheduler `CreateSchedule`/`DeleteSchedule` and `iam:PassRole` permissions are scoped to the Scheduler execution role.
+* The Scheduler execution role is only allowed to send messages to the main SQS queue and only allows `scheduler.amazonaws.com` to assume it for the appropriate account and schedule group.
+* The Lambda execution role requires permissions to poll/delete SQS messages, write CloudWatch Logs, perform required DynamoDB operations, and call `ses:SendEmail` on the verified sender identity.
+* Follow least-privilege IAM policies; use a dedicated AWS profile when running the backend locally; never commit access keys, secrets, or `.env` files to Git.
+* While SES remains in Sandbox mode, emails can only be sent to verified recipients; the SNS subscription must be `Confirmed` to receive alarm emails.
+
+---
+
+### 6. Testing and Evidence
+
+| Item | Existing Evidence | Assessment |
+| :--- | :--- | :--- |
+| **Successful order email** | Gmail screenshot showing "Aura Lips - Đã tiếp nhận đơn hàng"; clean Lambda log for the corresponding invocation and DynamoDB `SENT` item observed during the workshop. | Proven at least one successful end-to-end run. |
+| **EventBridge Scheduler** | One-time schedule appeared in the console with `Enabled` state, target, and `Delete` completion action; implementer confirmed accuracy. | Schedule configuration verified; capture additional Lambda logs and reservation/inventory state changes to prove end-to-end execution. |
+| **DLQ and alarm** | DLQ contains an older error message; metric shows visible messages and alarm reached `In alarm`. | Error/monitoring path evidenced; annotate older error separately rather than conflating with new successful runs. |
+| **SNS notification** | Subscription for `AuraLips-DLQ-Alerts` shows `Confirmed`. | Confirmed that the endpoint can receive topic notifications. |
+| **Cost** | Pricing Calculator CSV/JSON export: total estimate `0.321020009 USD` based on entered assumptions. | Estimate available; not actual billing, and export currently omits EventBridge Scheduler. |
+| **Concurrency, MoMo/COD, and cancellation tests** | Defined in the proposal; evidence in exchange records is insufficient to mark all cases as executed. | Must be tested and results archived before declaring full proposal compliance. |
+
+Test cases requiring completed evidence: concurrent requests competing for the last item; MoMo payment success and expiry; COD confirmation and expiry; cancellation before/after dispatch; duplicate events; SES errors/retries; single-execution release on reservation expiry; and MongoDB order updates after reconciliation. Do not induce errors by altering IAM/resources on a live user-facing system; use safe test data.
+
+---
+
+### 7. Cost Estimate
+
+The AWS Pricing Calculator estimate **"Aura-Lips-Workshop"** was exported on 20/12/2026 (pre-discount pricing). Total estimated cost is **0.321020009 USD** for the entered configuration and usage amounts. Main line items include SES 2,000 recipients (0 USD), CloudWatch 1 alarm (0.10 USD), Lambda 3,000 requests and 281.25 Lambda-GB-Seconds, DynamoDB 3,000 read units / 6,000 write units / 1 GB-Mo, SQS 10,000 requests, SNS 10 requests / 10 email notifications, and log ingestion/storage.
+
+These figures are simulations based on calculator assumptions, not guaranteed pricing or actual invoices. The current export does not include an EventBridge Scheduler line item and therefore does not reflect scheduler usage; add the service/usage if full-architecture cost coverage is required. There is currently no evidence of an AWS Budget or billing alert in the records, which remains a required action if budget governance includes alerting.
+
+---
+
+### 8. Workshop Reproduction Guide
+
+Detailed instructions are located in `backend/AWS_WORKSHOP_DEPLOYMENT.md`. Deployment sequence: create DynamoDB; create the main SQS queue and DLQ/redrive policy; create the Scheduler execution role and backend permissions; prepare the SES identity; create IAM policies; deploy Lambda and the event source mapping; configure backend environment variables; then test success, expiry, and DLQ flows. All ARNs, URLs, and identities must be taken from the actual workshop account.
+
+The CI/CD pipeline and final report are intentionally left out of scope for this version per the current plan. Omitting ECR/ECS is deliberate because the Express backend continues running outside those services, while Lambda is deployed directly using an appropriate package.
+
+---
+
+### 9. Conclusion
+
+The workshop has deployed the core AWS architecture with evidence for email delivery, Scheduler configuration, DLQ/CloudWatch Alarm behavior, and a confirmed SNS subscription. This proposal has been updated to accurately reflect the running design without describing ECR/ECS or pipelines as completed work. Remaining tasks before declaring all criteria met are archiving evidence for the remaining business test cases, completing the Scheduler cost estimate if needed, and creating an AWS Budget if cost alerting is in scope.
