@@ -142,4 +142,4 @@ Nhiều tổ chức doanh nghiệp xây dựng mô hình tài khoản tập trun
 - [Introducing EC2 AMI Tag Sharing: Share EC2 tags across AWS accounts (AWS Compute Blog)](https://aws.amazon.com/blogs/compute/introducing-ec2-ami-tag-sharing-share-ec2-tags-across-aws-accounts/)
 - [Tag your Amazon EC2 resources (EC2 User Guide)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html)
 - [Allowed AMIs (EC2 User Guide)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html)
-- Bài đăng trên nhóm AWS Study Group: 
+- Bài đăng trên nhóm AWS Study Group: <https://www.facebook.com/share/p/1CutTiQy6T/>

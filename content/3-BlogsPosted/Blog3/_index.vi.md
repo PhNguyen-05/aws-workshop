@@ -208,3 +208,4 @@ Trước khi có **User Vectors**, hệ thống tìm kiếm khuôn mặt truyề
 - [AWS Samples – rekognition-user-vectors (GitHub)](https://github.com/aws-samples/rekognition-user-vectors)
 - [Searching for users in a collection (Amazon Rekognition Developer Guide)](https://docs.aws.amazon.com/rekognition/latest/dg/search-user-in-collection-procedure.html)
 - [Amazon Rekognition Pricing & AWS Free Tier](https://aws.amazon.com/rekognition/pricing/)
+- Bài đăng trên nhóm AWS Study Group: <https://www.facebook.com/share/p/1A45HaBzqC/>

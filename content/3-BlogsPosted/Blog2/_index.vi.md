@@ -535,3 +535,4 @@ Công cụ tự động hóa giúp giảm thao tác thủ công và hạn chế 
 * **Amazon EC2 User Guide:** *Amazon EBS Volumes* – [Link](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volumes.html)
 * **Amazon EC2 User Guide:** *Boot Modes* – [Link](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot-mode.html)
 * **Amazon EC2 User Guide:** *IAM Roles for Amazon EC2* – [Link](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html)
+* **Bài đăng trên nhóm AWS Study Group:** [Link](https://www.facebook.com/share/p/18piVmomzH/)

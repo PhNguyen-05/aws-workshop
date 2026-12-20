@@ -33,7 +33,7 @@ Previously, when sharing an AMI with other AWS accounts, **tags did not carry ov
 
 ## 3. What is EC2 AMI Tag Sharing?
 
-EC2 AMI Tag Sharing allows AMI owners to **share tags directly with the AMI** across all accounts that have access permissions (shared privately with specific accounts, across an AWS Organization, or publicly).
+EC2 Tag Sharing does not automatically grant AMI access permissions. The owner must still configure AMI sharing permissions through the appropriate mechanism. The feature only makes tags prefixed with `ec2:SharedTag/` visible to accounts that already have access to the AMI.
 
 **Usage is straightforward:** prefix the tag key with `ec2:SharedTag/`.
 
@@ -70,10 +70,10 @@ In enterprise multi-account architectures, organizations often establish a centr
 1. **Golden AMI Creation:** Account A (AMI Owner) builds and bakes a baseline Golden AMI from a standardized EC2 instance.
 2. **Image Sharing:** Account A grants launch permissions for the Golden AMI to workload spoke accounts (Account B and Account C).
 3. **Recipient Tag Visibility:** When inspecting the shared AMI in Accounts B and C, only the shared tags (`ec2:SharedTag/status=approved` and `ec2:SharedTag/os-version=al2023`) are visible (read-only); private tags like `team=blog1-lab` remain securely hidden within Account A.
-4. **ABAC Policy Evaluation:** Engineers in Accounts B and C request to launch instances, triggering IAM policy evaluation enforcing condition `status = approved`.
+4. **ABAC Policy Evaluation:** In the recipient account, the IAM policy must be configured to properly evaluate the shared tag key from the AMI, including the `ec2:SharedTag/` prefix. You cannot assume that a standard condition checking a `status` tag will automatically match `ec2:SharedTag/status`. IAM policy testing and verification must be performed before applying it in production.
 5. **Successful EC2 Launch:** Since the shared tag satisfies the policy condition, EC2 instances launch successfully in the workload environment.
 6. **Lifecycle Management:** When the AMI owner updates tag values (e.g., transitions from `approved` to `deprecated` upon end-of-life or vulnerability discovery).
-7. **Native Propagation:** The updated tag value instantly propagates to Accounts B and C (represented by the green dashed line) without requiring any cross-account Lambda or SNS automation.
+7. **Native Propagation:** The updated tag value instantly propagates to Accounts B and C (represented by the dashed line) without requiring any cross-account Lambda or SNS automation.
 
 ---
 
@@ -142,4 +142,4 @@ In enterprise multi-account architectures, organizations often establish a centr
 - [Introducing EC2 AMI Tag Sharing: Share EC2 tags across AWS accounts (AWS Compute Blog)](https://aws.amazon.com/blogs/compute/introducing-ec2-ami-tag-sharing-share-ec2-tags-across-aws-accounts/)
 - [Tag your Amazon EC2 resources (EC2 User Guide)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html)
 - [Allowed AMIs (EC2 User Guide)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html)
-- AWS Study Group post: *(Updating with post URL)*
+- AWS Study Group post: <https://www.facebook.com/share/p/1CutTiQy6T/>

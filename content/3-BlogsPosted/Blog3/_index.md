@@ -208,3 +208,4 @@ Before **User Vectors**, traditional face search systems stored and matched agai
 - [AWS Samples – rekognition-user-vectors (GitHub)](https://github.com/aws-samples/rekognition-user-vectors)
 - [Searching for users in a collection (Amazon Rekognition Developer Guide)](https://docs.aws.amazon.com/rekognition/latest/dg/search-user-in-collection-procedure.html)
 - [Amazon Rekognition Pricing & AWS Free Tier](https://aws.amazon.com/rekognition/pricing/)
+- AWS Study Group post: <https://www.facebook.com/share/p/1A45HaBzqC/>
