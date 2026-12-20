@@ -1,5 +1,5 @@
 ---
-title: "Workshop"
+title: "Aura Lips Store: AWS Serverless Order Processing and Reservation Expiry Workshop"
 menuTitle: "Workshop"
 date: 2026-12-20
 weight: 5
