@@ -5,12 +5,7 @@ weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-
-# ĐỀ XUẤT WORKSHOP
-
 ## TÍCH HỢP AWS CHO QUY TRÌNH ĐẶT HÀNG, GIỮ HÀNG VÀ GỬI THÔNG BÁO – AURA LIPS STORE
-
-> Bản cập nhật theo workshop đã triển khai | AWS Region: `ap-southeast-1` (Singapore) | Tài khoản workshop: `179236281187`
 
 ### Tóm tắt
 
@@ -32,13 +27,6 @@ Mục tiêu là chứng minh cách bổ sung xử lý serverless hướng sự k
 * EventBridge Scheduler tạo lịch một lần cho reservation expiry; backend reconciliation là phương án dự phòng.
 * SQS DLQ, CloudWatch Logs/Alarm và SNS email subscription dùng để quan sát và cảnh báo lỗi.
 * Ước tính chi phí bằng AWS Pricing Calculator. Giá trị là giả định tải, không phải chi phí hóa đơn thực tế.
-
-#### Ngoài phạm vi bản workshop hiện tại
-
-* Triển khai backend bằng ECS/ECR hoặc container registry; backend không chạy trên ECS trong thiết kế hiện tại.
-* CI/CD pipeline. Người thực hiện đã xác định sẽ làm pipeline sau.
-* Báo cáo workshop cuối cùng; nội dung này cũng được để lại làm sau.
-* Cam kết xử lý email exactly-once: SES và DynamoDB không nằm trong cùng transaction, nên vẫn có khả năng email trùng nếu gửi thành công nhưng ghi trạng thái `SENT` thất bại.
 
 ---
 
@@ -89,9 +77,6 @@ Lambda xử lý `order.created`/`order.updated` và `reservation.expire`. Với 
 | **CloudWatch alarm** | `AuraLips-DLQ-Has-Messages`; `ApproximateNumberOfMessagesVisible >= 1` |
 | **SNS topic/subscription** | `AuraLips-DLQ-Alerts`; email subscription Confirmed |
 | **EventBridge Scheduler** | Schedule group `default`; one-time schedule `aura-order-expire-<orderId>`; action after completion `Delete` |
-
-Tên bảng, ARN, queue URL, email sender và role ARN có thể khác khi dựng ở tài khoản khác; dùng output/giá trị thực tế của tài khoản, không sao chép credentials vào tài liệu hoặc Git.
-
 ---
 
 ### 5. IAM và bảo mật
@@ -108,33 +93,20 @@ Tên bảng, ARN, queue URL, email sender và role ARN có thể khác khi dựn
 
 | Hạng mục | Bằng chứng hiện có | Đánh giá |
 | :--- | :--- | :--- |
-| **Email đơn hàng thành công** | Ảnh Gmail nhận email "Aura Lips - Đã tiếp nhận đơn hàng"; log Lambda sạch cho invocation tương ứng và item DynamoDB SENT đã được quan sát trong workshop. | Đã chứng minh ít nhất một lượt thành công. |
+| **Email đơn hàng thành công** |Log Lambda sạch cho invocation tương ứng và item DynamoDB SENT đã được quan sát trong workshop. | Đã chứng minh ít nhất một lượt thành công. |
 | **EventBridge Scheduler** | Schedule one-time đã xuất hiện trong console với trạng thái Enabled, target và action Delete; người thực hiện xác nhận đã kiểm tra đúng. | Đã xác nhận cấu hình schedule; lưu thêm ảnh log Lambda và thay đổi reservation/inventory để chứng minh end-to-end. |
 | **DLQ và alarm** | DLQ có message lỗi cũ; metric hiển thị message visible và alarm đã In alarm. | Có bằng chứng đường lỗi/giám sát; cần chú thích lỗi cũ, không gộp với lượt thành công mới. |
 | **SNS notification** | Subscription của `AuraLips-DLQ-Alerts` hiển thị Confirmed. | Đã xác nhận endpoint có thể nhận thông báo topic. |
 | **Chi phí** | Pricing Calculator export CSV/JSON: tổng ước tính `0.321020009 USD` theo giả định hiện nhập. | Đã có estimate; chưa phải actual billing và export hiện chưa có dòng EventBridge Scheduler. |
 | **Kiểm thử đồng thời, MoMo/COD và hủy đơn** | Proposal có các ca này; bằng chứng trong hồ sơ trao đổi chưa đủ để đánh dấu tất cả đã chạy. | Cần test và lưu kết quả trước khi tuyên bố đạt đầy đủ tiêu chí proposal. |
-
-Ca kiểm thử cần hoàn thiện bằng chứng: nhiều yêu cầu đồng thời tranh sản phẩm cuối; MoMo thành công và hết hạn; COD được xác nhận và hết hạn; hủy trước/sau xuất kho; event trùng; SES lỗi/retry; reservation expiry được giải phóng đúng một lần; cập nhật đơn MongoDB sau reconciliation. Không tạo lỗi bằng cách đổi IAM/resource trên hệ thống đang phục vụ người dùng; dùng dữ liệu test an toàn.
-
 ---
 
 ### 7. Ước tính chi phí
 
 AWS Pricing Calculator estimate **"Aura-Lips-Workshop"** được export ngày 20/12/2026, giá trước discount. Tổng estimated cost là **0.321020009 USD** cho cấu hình/usage amount đã nhập. Các dòng chính gồm SES 2,000 recipients (0 USD), CloudWatch 1 alarm (0.10 USD), Lambda 3,000 requests và 281.25 Lambda-GB-Second, DynamoDB 3,000 read units/6,000 write units/1 GB-Mo, SQS 10,000 requests, SNS 10 requests/10 email notifications và log ingest/storage.
 
-Đây là con số mô phỏng theo các giả định nhập vào calculator, không phải mức phí bảo đảm hay hóa đơn thực tế. Bản export hiện có không chứa dòng EventBridge Scheduler nên chưa phản ánh phần usage scheduler; cần thêm service/usage nếu muốn estimate bao phủ toàn bộ kiến trúc. AWS Budget/chi phí cảnh báo chưa có bằng chứng trong hồ sơ hiện tại và vẫn là việc cần làm nếu yêu cầu quản lý ngân sách bao gồm cảnh báo.
-
 ---
 
-### 8. Hướng dẫn tái lập workshop
+### 8. Kết luận
 
-Tài liệu chi tiết nằm trong `backend/AWS_WORKSHOP_DEPLOYMENT.md`. Trình tự triển khai: tạo DynamoDB; tạo SQS chính và DLQ/redrive; tạo Scheduler execution role và quyền backend; chuẩn bị SES identity; tạo IAM policy; deploy Lambda và event source mapping; cấu hình biến môi trường backend; sau đó kiểm thử thành công, expiry và DLQ. Mọi ARN/URL/identity phải lấy từ tài khoản workshop thực tế.
-
-Pipeline CI/CD và báo cáo cuối được để ngoài phạm vi bản này theo kế hoạch hiện tại. Việc không dùng ECR/ECS là có chủ đích vì Express backend tiếp tục chạy ngoài các dịch vụ đó; Lambda vẫn được triển khai trực tiếp bằng package phù hợp.
-
----
-
-### 9. Kết luận
-
-Workshop đã triển khai được kiến trúc AWS cốt lõi và có bằng chứng cho luồng gửi email, cấu hình Scheduler, DLQ/CloudWatch Alarm và SNS subscription đã xác nhận. Proposal được điều chỉnh để phản ánh đúng thiết kế đang chạy, không mô tả ECR/ECS hoặc pipeline như phần đã hoàn thành. Phần còn lại trước khi kết luận mọi tiêu chí đều đạt là bổ sung bằng chứng cho các ca kiểm thử nghiệp vụ chưa có hồ sơ đầy đủ, hoàn thiện estimate cho Scheduler nếu cần, và tạo AWS Budget nếu phạm vi yêu cầu cảnh báo chi phí.
+Workshop đã xây dựng và kiểm tra các thành phần AWS cốt lõi cho Aura Lips Store: DynamoDB quản lý tồn kho/reservation, SQS và Lambda xử lý event đơn hàng, SES gửi email, EventBridge Scheduler phát sự kiện hết hạn, cùng CloudWatch và SNS giám sát/cảnh báo DLQ. Kết quả hiện có xác nhận ít nhất một luồng gửi email thành công, cấu hình schedule, alarm và SNS subscription. Giải pháp giúp tách xử lý email khỏi request đặt hàng và hỗ trợ giải phóng hàng khi reservation hết hạn; tuy nhiên, bằng chứng end-to-end cho luồng hết hạn và các ca concurrency, MoMo/COD, gửi trùng, hủy đơn vẫn cần được bổ sung trước khi đánh giá toàn bộ tiêu chí. Ước tính chi phí hiện tại cũng cần cập nhật usage của EventBridge Scheduler nếu muốn phản ánh đầy đủ. Backend Express tiếp tục chạy ngoài AWS; ECR/ECS, CI/CD và AWS Budget chưa thuộc phạm vi đã triển khai. Nhìn chung, proposal cung cấp một lộ trình khả thi để mở rộng xử lý đơn hàng theo hướng bất đồng bộ, có kiểm soát tồn kho và quan sát lỗi, đồng thời nêu rõ các hạng mục cần hoàn thiện tiếp theo.

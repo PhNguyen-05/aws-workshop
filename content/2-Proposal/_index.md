@@ -5,12 +5,7 @@ weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-
-# WORKSHOP PROPOSAL
-
 ## AWS INTEGRATION FOR ORDERING, STOCK RESERVATION, AND NOTIFICATION WORKFLOWS – AURA LIPS STORE
-
-> Updated to reflect the deployed workshop | AWS Region: `ap-southeast-1` (Singapore) | Workshop Account: `179236281187`
 
 ### Summary
 
@@ -32,13 +27,6 @@ The objective is to demonstrate how to add event-driven serverless processing to
 * EventBridge Scheduler creates one-time schedules for reservation expiry; backend reconciliation serves as the fallback mechanism.
 * SQS DLQ, CloudWatch Logs/Alarms, and SNS email subscriptions provide error observability and alerting.
 * Cost estimation via the AWS Pricing Calculator. Values are based on assumed workloads, not actual billing charges.
-
-#### Out of Scope for the Current Workshop Version
-
-* Deploying the backend via ECS/ECR or a container registry; the backend does not run on ECS in the current design.
-* CI/CD pipeline. The implementer has scheduled the pipeline for later.
-* Final workshop report; this deliverable is also deferred for later.
-* Exactly-once email delivery guarantee: SES and DynamoDB do not participate in the same transaction, so duplicate emails remain possible if sending succeeds but recording the `SENT` state fails.
 
 ---
 
@@ -89,9 +77,6 @@ Lambda processes `order.created`/`order.updated` and `reservation.expire`. For e
 | **CloudWatch alarm** | `AuraLips-DLQ-Has-Messages`; `ApproximateNumberOfMessagesVisible >= 1` |
 | **SNS topic/subscription** | `AuraLips-DLQ-Alerts`; email subscription Confirmed |
 | **EventBridge Scheduler** | Schedule group `default`; one-time schedule `aura-order-expire-<orderId>`; action after completion `Delete` |
-
-Table names, ARNs, queue URLs, sender emails, and role ARNs may differ when deployed in another account; use actual outputs/values from the target account and never copy credentials into documentation or Git.
-
 ---
 
 ### 5. IAM and Security
@@ -108,14 +93,12 @@ Table names, ARNs, queue URLs, sender emails, and role ARNs may differ when depl
 
 | Item | Existing Evidence | Assessment |
 | :--- | :--- | :--- |
-| **Successful order email** | Gmail screenshot showing "Aura Lips - Đã tiếp nhận đơn hàng"; clean Lambda log for the corresponding invocation and DynamoDB `SENT` item observed during the workshop. | Proven at least one successful end-to-end run. |
+| **Successful order email** | Clean Lambda log for the corresponding invocation and DynamoDB `SENT` item observed during the workshop. | Proven at least one successful end-to-end run. |
 | **EventBridge Scheduler** | One-time schedule appeared in the console with `Enabled` state, target, and `Delete` completion action; implementer confirmed accuracy. | Schedule configuration verified; capture additional Lambda logs and reservation/inventory state changes to prove end-to-end execution. |
 | **DLQ and alarm** | DLQ contains an older error message; metric shows visible messages and alarm reached `In alarm`. | Error/monitoring path evidenced; annotate older error separately rather than conflating with new successful runs. |
 | **SNS notification** | Subscription for `AuraLips-DLQ-Alerts` shows `Confirmed`. | Confirmed that the endpoint can receive topic notifications. |
 | **Cost** | Pricing Calculator CSV/JSON export: total estimate `0.321020009 USD` based on entered assumptions. | Estimate available; not actual billing, and export currently omits EventBridge Scheduler. |
 | **Concurrency, MoMo/COD, and cancellation tests** | Defined in the proposal; evidence in exchange records is insufficient to mark all cases as executed. | Must be tested and results archived before declaring full proposal compliance. |
-
-Test cases requiring completed evidence: concurrent requests competing for the last item; MoMo payment success and expiry; COD confirmation and expiry; cancellation before/after dispatch; duplicate events; SES errors/retries; single-execution release on reservation expiry; and MongoDB order updates after reconciliation. Do not induce errors by altering IAM/resources on a live user-facing system; use safe test data.
 
 ---
 
@@ -123,18 +106,8 @@ Test cases requiring completed evidence: concurrent requests competing for the l
 
 The AWS Pricing Calculator estimate **"Aura-Lips-Workshop"** was exported on 20/12/2026 (pre-discount pricing). Total estimated cost is **0.321020009 USD** for the entered configuration and usage amounts. Main line items include SES 2,000 recipients (0 USD), CloudWatch 1 alarm (0.10 USD), Lambda 3,000 requests and 281.25 Lambda-GB-Seconds, DynamoDB 3,000 read units / 6,000 write units / 1 GB-Mo, SQS 10,000 requests, SNS 10 requests / 10 email notifications, and log ingestion/storage.
 
-These figures are simulations based on calculator assumptions, not guaranteed pricing or actual invoices. The current export does not include an EventBridge Scheduler line item and therefore does not reflect scheduler usage; add the service/usage if full-architecture cost coverage is required. There is currently no evidence of an AWS Budget or billing alert in the records, which remains a required action if budget governance includes alerting.
-
 ---
 
-### 8. Workshop Reproduction Guide
+### 8. Conclusion
 
-Detailed instructions are located in `backend/AWS_WORKSHOP_DEPLOYMENT.md`. Deployment sequence: create DynamoDB; create the main SQS queue and DLQ/redrive policy; create the Scheduler execution role and backend permissions; prepare the SES identity; create IAM policies; deploy Lambda and the event source mapping; configure backend environment variables; then test success, expiry, and DLQ flows. All ARNs, URLs, and identities must be taken from the actual workshop account.
-
-The CI/CD pipeline and final report are intentionally left out of scope for this version per the current plan. Omitting ECR/ECS is deliberate because the Express backend continues running outside those services, while Lambda is deployed directly using an appropriate package.
-
----
-
-### 9. Conclusion
-
-The workshop has deployed the core AWS architecture with evidence for email delivery, Scheduler configuration, DLQ/CloudWatch Alarm behavior, and a confirmed SNS subscription. This proposal has been updated to accurately reflect the running design without describing ECR/ECS or pipelines as completed work. Remaining tasks before declaring all criteria met are archiving evidence for the remaining business test cases, completing the Scheduler cost estimate if needed, and creating an AWS Budget if cost alerting is in scope.
+The workshop has built and exercised the core AWS components for Aura Lips Store: DynamoDB for inventory and reservations, SQS and Lambda for order events, SES for email, EventBridge Scheduler for expiry events, and CloudWatch with SNS for DLQ monitoring and alerts. Current evidence confirms at least one successful email flow, the schedule configuration, the alarm, and a confirmed SNS subscription. This design decouples email processing from the checkout request and supports releasing stock when a reservation expires. End-to-end evidence for expiry and the concurrency, MoMo/COD, duplicate-event, and cancellation test cases is still needed before all criteria can be assessed. The current cost estimate also needs EventBridge Scheduler usage if it is to represent the full design. The Express backend continues to run outside AWS; ECR/ECS, CI/CD, and AWS Budget are outside the implemented scope. Overall, the proposal presents a practical path to asynchronous order processing with inventory controls and operational visibility, while identifying the evidence and implementation work still to complete.

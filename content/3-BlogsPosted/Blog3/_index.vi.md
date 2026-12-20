@@ -60,33 +60,6 @@ Trước khi có **User Vectors**, hệ thống tìm kiếm khuôn mặt truyề
 ![Pipeline nhận diện khuôn mặt với Amazon Rekognition User Vectors](/images/blog3/pipeline-vi.png)
 *Hình: Pipeline 8 bước đăng ký User Vector, đối chiếu song song và dọn dẹp tài nguyên trên Amazon Rekognition*
 
-```text
-[GIAI ĐOẠN 1: ĐĂNG KÝ USER VECTOR (index_user.py)]
-  Ảnh mẫu 1..N (nhiều góc/ánh sáng)
-        │  (Chuẩn hóa RGB + JPEG qua Pillow)
-        ▼
-  Rekognition: IndexFaces ──▶ FaceId_1, FaceId_2, FaceId_3
-        │
-        ▼
-  Rekognition: CreateUser ("Keria") + AssociateFaces (UserMatchThreshold = 75.0)
-        │
-        ▼
-  [User Vector tổng hợp trong Collection "blog3-face-lab"]
-
----------------------------------------------------------------------
-
-[GIAI ĐOẠN 2: NHẬN DIỆN & SO SÁNH (analyze_face.py + draw_face_bbox.py)]
-  Ảnh kiểm thử (test_face.jpg)
-        ├──▶ SearchFacesByImage ──▶ 3 FaceMatches (Single Face Vector)
-        └──▶ SearchUsersByImage ──▶ 1 UserMatch   (User Vector)
-                │
-                ▼
-  outputs/result.json (UserId, Similarity, BoundingBox 0.0–1.0)
-                │
-                ▼
-  Quy đổi BoundingBox sang pixel (Pillow) ──▶ outputs/result_bbox.jpg
-```
-
 ---
 
 ## 5. Những điều cần lưu ý
@@ -99,7 +72,7 @@ Trước khi có **User Vectors**, hệ thống tìm kiếm khuôn mặt truyề
 
 ---
 
-## 6. Thực hành của mình
+## 6. Thực hành 
 
 - **Môi trường thực hành:**
   - **Region:** `us-east-1` (US East - N. Virginia).
@@ -191,7 +164,7 @@ Trước khi có **User Vectors**, hệ thống tìm kiếm khuôn mặt truyề
 
 ---
 
-## 7. Nhận xét của mình
+## 7. Nhận xét 
 
 - **Độ gọn của API và trải nghiệm tích hợp ứng dụng:**  
   Điểm khác biệt thấy ngay trong kết quả JSON là `raw_face_matches_count: 3` so với `raw_user_matches_count: 1`. Với phương pháp cũ, dù chỉ tìm một người, hệ thống vẫn nhận lại 3 bản ghi trùng lặp ứng với 3 ảnh mẫu đã index. Khi chuyển sang `SearchUsersByImage`, toàn bộ phần logic khử trùng lặp và tổng hợp điểm ở tầng backend được loại bỏ hoàn toàn, giúp code ứng dụng gọn và nhất quán hơn.

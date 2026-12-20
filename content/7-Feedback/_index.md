@@ -1,6 +1,6 @@
 ---
 title: "Sharing and Feedback"
-date: 2026-12-21
+date: 2026-12-20
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "

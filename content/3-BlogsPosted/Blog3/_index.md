@@ -59,34 +59,6 @@ Before **User Vectors**, traditional face search systems stored and matched agai
 
 ![Face recognition pipeline with Amazon Rekognition User Vectors](/images/blog3/pipeline-en.png)
 *Figure: 8-step pipeline for User Vector enrollment, parallel search comparison, and resource cleanup*
-
-```text
-[PHASE 1: USER VECTOR ENROLLMENT (index_user.py)]
-  Sample Images 1..N (diverse angles & lighting)
-        │  (Normalized to RGB + JPEG via Pillow)
-        ▼
-  Rekognition: IndexFaces ──▶ FaceId_1, FaceId_2, FaceId_3
-        │
-        ▼
-  Rekognition: CreateUser ("Keria") + AssociateFaces (UserMatchThreshold = 75.0)
-        │
-        ▼
-  [Aggregated User Vector inside Collection "blog3-face-lab"]
-
----------------------------------------------------------------------
-
-[PHASE 2: SEARCH & COMPARISON (analyze_face.py + draw_face_bbox.py)]
-  Query Image (test_face.jpg)
-        ├──▶ SearchFacesByImage ──▶ 3 FaceMatches (Single Face Vector)
-        └──▶ SearchUsersByImage ──▶ 1 UserMatch   (User Vector)
-                │
-                ▼
-  outputs/result.json (UserId, Similarity, BoundingBox 0.0–1.0)
-                │
-                ▼
-  Convert BoundingBox to pixels (Pillow) ──▶ outputs/result_bbox.jpg
-```
-
 ---
 
 ## 5. Key Considerations
@@ -99,7 +71,7 @@ Before **User Vectors**, traditional face search systems stored and matched agai
 
 ---
 
-## 6. Hands-on Implementation
+## 6. Implementation
 
 - **Environment:**
   - **Region:** `us-east-1` (US East - N. Virginia).
@@ -191,7 +163,7 @@ Before **User Vectors**, traditional face search systems stored and matched agai
 
 ---
 
-## 7. Personal Insights
+## 7. Remarks
 
 - **Cleaner API Semantics for Applications:**  
   An immediate takeaway from the JSON output is `raw_face_matches_count: 3` versus `raw_user_matches_count: 1`. With single face search, matching against 3 enrolled photos returned 3 duplicate records for one person. `SearchUsersByImage` collapses that complexity server-side and returns a single `UserId` match, eliminating custom deduplication code.

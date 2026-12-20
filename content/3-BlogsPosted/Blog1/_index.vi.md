@@ -86,7 +86,7 @@ Nhiều tổ chức doanh nghiệp xây dựng mô hình tài khoản tập trun
 
 ---
 
-## 6. Thực hành của mình
+## 6. Thực hành 
 
 - **Môi trường thực hành:**
   - **Region:** `us-east-1` (US East - N. Virginia).
@@ -122,7 +122,7 @@ Nhiều tổ chức doanh nghiệp xây dựng mô hình tài khoản tập trun
 
 ---
 
-## 7. Nhận xét của mình
+## 7. Nhận xét 
 
 - **Tối ưu hóa kiến trúc và vận hành (Operational Excellence & FinOps):**  
   Trước đây, việc đồng bộ tag giữa các tài khoản AWS trong mô hình Golden AMI pipeline đòi hỏi phải duy trì cơ chế Event-driven phức tạp (Amazon EventBridge, Amazon SNS và AWS Lambda chạy cross-account). Mô hình cũ làm tăng chi phí vận hành do phải duy trì hạ tầng trung gian, đồng thời có nguy cơ API throttling, Lambda invocation thất bại và tag drift khi số lượng AMI, Region và tài khoản tăng lên. Việc AWS hỗ trợ native tiền tố `ec2:SharedTag/` đã giải quyết triệt để bài toán này với độ trễ phản ánh gần như tức thì và loại bỏ hoàn toàn nhu cầu duy trì mã nguồn hạ tầng trung gian.

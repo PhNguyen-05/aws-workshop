@@ -7,13 +7,6 @@ pre: " <b> 3.2. </b> "
 ---
 
 # CHUYỂN ĐỔI EC2 TỪ AMI MARKETPLACE SANG BYOL BẰNG CÔNG CỤ TỰ ĐỘNG HÓA
-
-> **Ghi chú phân tích:** Bài viết tập trung vào phân tích lý thuyết, kiến trúc AWS và đánh giá mã nguồn công cụ mẫu `sample-ami-to-byol`. Nội dung không phải tài liệu hướng dẫn thực hành, không đại diện cho một thử nghiệm triển khai thực tế và không bảo đảm khả năng áp dụng cho mọi loại EC2 instance.  
-> **Phạm vi phân tích:** Quy trình migration EC2 Linux từ mô hình **License Included (LI)** sang **Bring Your Own License (BYOL)**, dựa trên AWS Architecture Blog và mã nguồn Python mẫu của AWS Samples.  
-> **Nguồn tham khảo chính:**
-> * [AWS Architecture Blog – Automating EC2 License Migration from AWS Marketplace to BYOL](https://aws.amazon.com/blogs/migration-and-modernization/automating-ec2-license-migration-from-aws-marketplace-to-byol/)
-> * [AWS Samples – sample-ami-to-byol](https://github.com/aws-samples/sample-ami-to-byol)
-
 ---
 
 ## 1. Tổng quan lý thuyết
@@ -105,7 +98,7 @@ Trong kiến trúc điện toán đám mây AWS, một EC2 instance không chỉ
 Có thể biểu diễn mô hình kiến trúc tổng quát như sau:
 
 ```text
-EC2 Instance = Compute ⊕ EBS Storage ⊕ ENI Network ⊕ IAM Identity
+EC2 Instance = Compute + EBS Storage + ENI Network + IAM Identity
 ```
 
 ![Hình 1: Mô hình phân rã các thành phần tài nguyên cấu thành EC2 Instance](/images/blog2/architecture.png)

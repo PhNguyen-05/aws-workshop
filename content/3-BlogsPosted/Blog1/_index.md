@@ -86,7 +86,7 @@ In enterprise multi-account architectures, organizations often establish a centr
 
 ---
 
-## 6. Hands-on Implementation
+## 6. Implementation
 
 - **Environment:**
   - **Region:** `us-east-1` (US East - N. Virginia).
@@ -122,7 +122,7 @@ In enterprise multi-account architectures, organizations often establish a centr
 
 ---
 
-## 7. Personal Insights
+## 7. Remarks
 
 - **Operational Excellence & FinOps:**  
   Previously, keeping tags in sync across accounts in a Golden AMI pipeline required maintaining an event-driven mesh of EventBridge rules, SNS topics, and cross-account Lambda functions. This incurred operational cost, introduced throttling risks at scale, and caused tag drift when executions failed silently. Native support for `ec2:SharedTag/` eliminates this entire middleware layer with instantaneous synchronization and zero maintenance.

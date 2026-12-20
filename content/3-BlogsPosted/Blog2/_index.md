@@ -7,13 +7,6 @@ pre: " <b> 3.2. </b> "
 ---
 
 # AUTOMATING EC2 LICENSE MIGRATION FROM AWS MARKETPLACE TO BYOL
-
-> **Analytical Note:** This article focuses on theoretical analysis, AWS architecture, and a source code review of the sample utility `sample-ami-to-byol`. It is not a hands-on implementation guide, does not represent an empirical production deployment, and does not guarantee applicability to all EC2 instance types.  
-> **Scope of Analysis:** The migration workflow for Linux EC2 instances from the **License Included (LI)** model to **Bring Your Own License (BYOL)**, based on the AWS Architecture Blog and AWS Samples Python code.  
-> **Primary References:**
-> * [AWS Architecture Blog – Automating EC2 License Migration from AWS Marketplace to BYOL](https://aws.amazon.com/blogs/migration-and-modernization/automating-ec2-license-migration-from-aws-marketplace-to-byol/)
-> * [AWS Samples – sample-ami-to-byol](https://github.com/aws-samples/sample-ami-to-byol)
-
 ---
 
 ## 1. Theoretical Overview
@@ -105,7 +98,7 @@ In AWS cloud architecture, an EC2 instance is not a monolithic virtual machine, 
 The general architectural model can be expressed as:
 
 ```text
-EC2 Instance = Compute ⊕ EBS Storage ⊕ ENI Network ⊕ IAM Identity
+EC2 Instance = Compute + EBS Storage + ENI Network + IAM Identity
 ```
 
 ![Figure 1: Decoupled resource architecture of an EC2 Instance](/images/blog2/architecture.png)
