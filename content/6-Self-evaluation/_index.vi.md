@@ -1,40 +1,26 @@
 ---
 title: "Tự đánh giá"
-date: 2024-01-01
+date: 2026-12-21
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+Sau 12 tuần tham gia First Cloud AI Journey (FCAJ), em đã củng cố kiến thức AWS qua các bài lab, tìm hiểu thêm về Cloud và AI, đồng thời rèn luyện kỹ năng trình bày kết quả qua worklog và các bài blog. Em tự đánh giá dựa trên quá trình học tập và những nội dung đã thực hiện như sau.
 
-Trong suốt thời gian thực tập tại **[Tên công ty/tổ chức]** từ **[ngày bắt đầu]** đến **[ngày kết thúc]**, tôi đã có cơ hội học hỏi, rèn luyện và áp dụng kiến thức đã được trang bị tại trường vào môi trường làm việc thực tế.  
-Tôi đã tham gia **[mô tả ngắn gọn dự án hoặc công việc chính]**, qua đó cải thiện kỹ năng **[liệt kê kỹ năng: lập trình, phân tích, viết báo cáo, giao tiếp…]**.  
+| STT | Tiêu chí | Mức đánh giá | Nhận xét |
+| --- | --- | --- | --- |
+| 1 | **Kiến thức chuyên môn** | Tốt | Em đã thực hành các dịch vụ như IAM, VPC, EC2, S3, RDS và Lambda, đồng thời kết hợp EventBridge và DynamoDB trong các bài lab tự động hóa và serverless. Em vẫn cần thêm kinh nghiệm triển khai hệ thống lớn trong môi trường thực tế. |
+| 2 | **Khả năng tự học & nghiên cứu** | Tốt | Em đọc tài liệu AWS để tìm hiểu thêm về Amazon SES, xác thực tên miền và theo dõi trạng thái gửi thư. Khi viết blog, em tập đối chiếu tài liệu với kết quả thực hành và ghi lại các bước để có thể xem lại. |
+| 3 | **Tính chủ động trong công việc** | Khá | Em chủ động tìm tài liệu khi gặp phần chưa rõ và ghi lại kết quả theo tuần. Em cần báo sớm hơn khi gặp vướng mắc để mentor có thể góp ý đúng lúc. |
+| 4 | **Kỷ luật & tuân thủ quy định** | Khá | Em chú ý làm theo hướng dẫn lab, quản lý quyền truy cập và dọn tài nguyên sau khi thực hành. Em cần duy trì thói quen rà soát chi phí, tiến độ và tài nguyên đều đặn hơn. |
+| 5 | **Kỹ năng giao tiếp** | Khá | Em đã luyện cách trình bày qua worklog, blog và ghi chép tại các buổi chia sẻ. Khi trao đổi trực tiếp, em cần diễn đạt câu hỏi ngắn gọn hơn và nêu rõ những gì đã thử. |
+| 6 | **Làm việc nhóm (Teamwork)** | Khá | Em tiếp thu góp ý và chú ý trình bày tài liệu để người khác có thể theo dõi. Em muốn tham gia trao đổi và chia sẻ kết quả thường xuyên hơn trong các hoạt động nhóm. |
+| 7 | **Năng lực giải quyết vấn đề** | Khá | Khi thực hành Lambda kết nối S3 và DynamoDB, em rà soát cấu hình, quyền IAM và dữ liệu đầu vào khi kiểm thử. Em cần rèn thêm cách phân tích nguyên nhân gốc và ghi lại các phương án trước khi chọn giải pháp. |
+| 8 | **Đóng góp cho Workshop** | Tốt | Em hoàn thiện worklog 12 tuần, các bài blog về AWS và phần tổng hợp các sự kiện đã tham dự. Những tài liệu này giúp hệ thống hóa kiến thức và có thể dùng làm tài liệu tham khảo cho người học sau. |
 
-Về tác phong, tôi luôn cố gắng hoàn thành tốt nhiệm vụ, tuân thủ nội quy, và tích cực trao đổi với đồng nghiệp để nâng cao hiệu quả công việc.
+### Hướng cải thiện
 
-Để phản ánh một cách khách quan quá trình thực tập, tôi xin tự đánh giá bản thân dựa trên các tiêu chí dưới đây:
-
-
-| STT | Tiêu chí                            | Mô tả                                                                                            | Tốt | Khá | Trung bình |
-| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | --- | --- | ---------- |
-| 1   | **Kiến thức và kỹ năng chuyên môn** | Hiểu biết về ngành, áp dụng kiến thức vào thực tế, kỹ năng sử dụng công cụ, chất lượng công việc | ✅   | ☐   | ☐          |
-| 2   | **Khả năng học hỏi**                | Tiếp thu kiến thức mới, học hỏi nhanh                                                            | ☐   | ✅   | ☐          |
-| 3   | **Chủ động**                        | Tự tìm hiểu, nhận nhiệm vụ mà không chờ chỉ dẫn                                                  | ✅   | ☐   | ☐          |
-| 4   | **Tinh thần trách nhiệm**           | Hoàn thành công việc đúng hạn, đảm bảo chất lượng                                                | ✅   | ☐   | ☐          |
-| 5   | **Kỷ luật**                         | Tuân thủ giờ giấc, nội quy, quy trình làm việc                                                   | ☐   | ☐   | ✅          |
-| 6   | **Tính cầu tiến**                   | Sẵn sàng nhận feedback và cải thiện bản thân                                                     | ☐   | ✅   | ☐          |
-| 7   | **Giao tiếp**                       | Trình bày ý tưởng, báo cáo công việc rõ ràng                                                     | ☐   | ✅   | ☐          |
-| 8   | **Hợp tác nhóm**                    | Làm việc hiệu quả với đồng nghiệp, tham gia nhóm                                                 | ✅   | ☐   | ☐          |
-| 9   | **Ứng xử chuyên nghiệp**            | Tôn trọng đồng nghiệp, đối tác, môi trường làm việc                                              | ✅   | ☐   | ☐          |
-| 10  | **Tư duy giải quyết vấn đề**        | Nhận diện vấn đề, đề xuất giải pháp, sáng tạo                                                    | ☐   | ✅   | ☐          |
-| 11  | **Đóng góp vào dự án/tổ chức**      | Hiệu quả công việc, sáng kiến cải tiến, ghi nhận từ team                                         | ✅   | ☐   | ☐          |
-| 12  | **Tổng thể**                        | Đánh giá chung về toàn bộ quá trình thực tập                                                     | ✅   | ☐   | ☐          |
-
-### Cần cải thiện
-
-* Nâng cao tính kỹ luật, chấp hành nghiêm chỉnh nội quy của công ty hoặc bất kỳ trong một tổ chức nào
-* Cải thiện trong cách tư duy giải quyết vấn đề
-* Học cách giao tiếp tốt hơn trong giao tiếp hằng ngày và trong công việc, xử lý tình huống
+* Dành thời gian mỗi tuần rà soát tiến độ, chi phí và tài nguyên AWS còn hoạt động.
+* Khi gặp lỗi, ghi lại hiện tượng, giả thuyết và kết quả từng lần kiểm tra để trao đổi với mentor rõ ràng hơn.
+* Tích cực đặt câu hỏi, chia sẻ kinh nghiệm và luyện trình bày ngắn gọn các quyết định kỹ thuật.

@@ -1,39 +1,26 @@
 ---
 title: "Self-Assessment"
-date: 2024-01-01
+date: 2026-12-21
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+During 12 weeks with First Cloud AI Journey (FCAJ), I strengthened my AWS knowledge through labs, explored cloud and AI topics, and practiced presenting results through worklogs and blogs. The following assessment reflects the work documented during the internship.
 
-During my internship at **[Company/Organization Name]** from **[start date]** to **[end date]**, I had the opportunity to learn, practice, and apply the knowledge acquired in school to a real-world working environment.  
-I participated in **[briefly describe the main project or task]**, through which I improved my skills in **[list skills: programming, analysis, reporting, communication, etc.]**.  
+| No. | Criteria | Rating | Comments |
+| --- | --- | --- | --- |
+| 1 | **Professional knowledge** | Good | I practiced IAM, VPC, EC2, S3, RDS and Lambda, and combined EventBridge and DynamoDB in automation and serverless labs. I still need experience operating larger systems in practice. |
+| 2 | **Independent learning and research** | Good | I read AWS documentation on Amazon SES, domain authentication and delivery monitoring. For blog writing, I practiced comparing documentation with lab results and recording steps for later reference. |
+| 3 | **Initiative** | Fair | I sought out documentation when topics were unclear and recorded results each week. I can raise blockers earlier so my mentor can provide timely feedback. |
+| 4 | **Discipline and compliance** | Fair | I followed lab instructions, paid attention to access permissions and cleaned up resources after practice. I need to review costs, progress and running resources more consistently. |
+| 5 | **Communication** | Fair | Worklogs, blogs and event notes helped me practice presenting technical information. In conversations, I can ask more concise questions and explain what I have already tried. |
+| 6 | **Teamwork** | Fair | I took feedback into account and aimed to make my documentation easy to follow. I would like to participate in group discussions and share results more regularly. |
+| 7 | **Problem solving** | Fair | In Lambda integrations with S3 and DynamoDB, I checked configuration, IAM permissions and input data during testing. I need to improve root cause analysis and compare possible solutions before choosing one. |
+| 8 | **Workshop contributions** | Good | I completed the 12-week worklog, AWS blogs and summaries of events I attended. These materials organize what I learned and can serve as references for future learners. |
 
-In terms of work ethic, I always strived to complete tasks well, complied with workplace regulations, and actively engaged with colleagues to improve work efficiency.
+### Areas for Improvement
 
-To objectively reflect on my internship period, I would like to evaluate myself based on the following criteria:
-
-| No. | Criteria                            | Description                                                                                      | Good | Fair | Average |
-| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | ---- | ---- | ------- |
-| 1   | **Professional knowledge & skills** | Understanding of the field, applying knowledge in practice, proficiency with tools, work quality | ✅    | ☐    | ☐       |
-| 2   | **Ability to learn**                | Ability to absorb new knowledge and learn quickly                                                | ☐    | ✅    | ☐       |
-| 3   | **Proactiveness**                   | Taking initiative, seeking out tasks without waiting for instructions                            | ✅    | ☐    | ☐       |
-| 4   | **Sense of responsibility**         | Completing tasks on time and ensuring quality                                                    | ✅    | ☐    | ☐       |
-| 5   | **Discipline**                      | Adhering to schedules, rules, and work processes                                                 | ☐    | ☐    | ✅       |
-| 6   | **Progressive mindset**             | Willingness to receive feedback and improve oneself                                              | ☐    | ✅    | ☐       |
-| 7   | **Communication**                   | Presenting ideas and reporting work clearly                                                      | ☐    | ✅    | ☐       |
-| 8   | **Teamwork**                        | Working effectively with colleagues and participating in teams                                   | ✅    | ☐    | ☐       |
-| 9   | **Professional conduct**            | Respecting colleagues, partners, and the work environment                                        | ✅    | ☐    | ☐       |
-| 10  | **Problem-solving skills**          | Identifying problems, proposing solutions, and showing creativity                                | ☐    | ✅    | ☐       |
-| 11  | **Contribution to project/team**    | Work effectiveness, innovative ideas, recognition from the team                                  | ✅    | ☐    | ☐       |
-| 12  | **Overall**                         | General evaluation of the entire internship period                                               | ✅    | ☐    | ☐       |
-
-### Needs Improvement
-
-* Strengthen discipline and strictly comply with the rules and regulations of the company or any organization  
-* Improve problem-solving thinking  
-* Enhance communication skills in both daily interactions and professional contexts, including handling situations effectively
+* Review progress, costs and active AWS resources each week.
+* Record symptoms, hypotheses and test results when troubleshooting so I can discuss issues clearly with my mentor.
+* Ask more questions, share lessons and practice explaining technical decisions concisely.
